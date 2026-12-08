@@ -202,7 +202,7 @@
         window.location.href = 'https://api.whatsapp.' + 'com/send?text=' + encodeURIComponent(shareBody);
     }
 
-    function createSecretLink() {
+      function createSecretLink() {
         const sender = document.getElementById('secretSender').value.trim();
         const msg = document.getElementById('secretText').value.trim();
         if (!msg) {
@@ -211,44 +211,57 @@
         }
         const encoded = btoa(unescape(encodeURIComponent(`${sender}|${msg}`)));
         const shareUrl = `${window.location.origin}/surprises.html?s=${encoded}`;
-        const box = document.getElementById('secretLinkBox');
+        const box = document.getElementById('secretText').nextElementSibling.nextElementSibling;
         box.style.display = 'block';
+        const waText = currentLang === 'ar'
+            ? `👑 *عالم الحب - World of Love*\n🎁 *عالم المفاجآت والمرح المتجدد*\n⏳ *لديك رسالة مفاجأة سرية من (${sender || 'مجهول'})!*\n✨ _افتح الرابط وانتظر العد التنازلي المشوّق:_\n\n🔗 ${shareUrl}`
+            : `👑 *World of Love - عالم الحب*\n🎁 *World of Surprises & Joy*\n⏳ *You have a secret surprise message from (${sender || 'Someone'})!*\n✨ _Open the link and watch the exciting countdown:_\n\n🔗 ${shareUrl}`;
+        const waLink = 'https://api.whatsapp.' + 'com/send?text=' + encodeURIComponent(waText);
         box.innerHTML = (currentLang === 'ar' ? '🔗 رابط المفاجأة السري جاهز للمشاركة:<br>' : '🔗 Secret surprise link ready to share:<br>') +
-            `<a href="${shareUrl}" target="_blank" style="color: #00ffcc; word-break: break-all;">${shareUrl}</a>`;
+            `<div style="margin: 10px 0; word-break: break-all; color: #00ffcc; font-size: 0.9rem;">${shareUrl}</div>` +
+            `<button class="btn" style="margin-top: 8px; padding: 10px 18px; font-size: 0.9rem;" onclick="navigator.clipboard.writeText('${shareUrl}'); alert('${currentLang === 'ar' ? 'تم نسخ الرابط بنجاح! 📋' : 'Link copied! 📋'}');">📋 ${currentLang === 'ar' ? 'نسخ الرابط' : 'Copy Link'}</button> ` +
+            `<a href="${waLink}" class="btn btn-whatsapp" style="display: inline-block; text-decoration: none; margin-top: 8px; padding: 10px 18px; font-size: 0.9rem;">📲 ${currentLang === 'ar' ? 'إرسال عبر واتساب' : 'Send via WhatsApp'}</a>`;
     }
 
+    window.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+        const secretParam = params.get('s');
+        if (secretParam) {
+            try {
+                const decoded = decodeURIComponent(escape(atob(secretParam)));
+                const parts = decoded.split('|');
+                if (parts.length >= 2) {
+                    const senderName = parts[0] || (currentLang === 'ar' ? 'مجهول' : 'Someone');
+                    const secretMsg = parts.slice(1).join('|');
+                    const card = document.getElementById('secretViewCard');
+                    card.style.display = 'block';
+                    document.getElementById('secretTitle').innerText = currentLang === 'ar'
+                        ? `🎉 رسالة مفاجأة خاصة من (${senderName})`
+                        : `🎉 Special Surprise Message from (${senderName})`;
+                    let count = 5;
+                    const cdEl = document.getElementById('secretCountdown');
+                    cdEl.innerText = currentLang === 'ar'
+                        ? `⏳ ستُفتح الرسالة السرية خلال ${count} ثوانٍ...`
+                        : `⏳ Secret message opens in ${count} seconds...`;
+                    const timer = setInterval(() => {
+                        count--;
+                        if (count > 0) {
+                            cdEl.innerText = currentLang === 'ar'
+                                ? `⏳ ستُفتح الرسالة السرية خلال ${count} ثوانٍ...`
+                                : `⏳ Secret message opens in ${count} seconds...`;
+                        } else {
+                            clearInterval(timer);
+                            cdEl.style.display = 'none';
+                            const rev = document.getElementById('secretCountdown').nextElementSibling;
+                            rev.style.display = 'block';
+                            rev.innerText = secretMsg;
+                        }
+                    }, 1000);
+                }
+            } catch (e) {}
+        }
+    });
 
-
-        window.addEventListener('DOMContentLoaded', () => {
-            const params = new URLSearchParams(window.location.search);
-            const secretParam = params.get('s');
-            if (secretParam) {
-                try {
-                    const decoded = decodeURIComponent(escape(atob(secretParam)));
-                    const parts = decoded.split('||');
-                    if (parts.length === 2) {
-                        const card = document.getElementById('secretViewCard');
-                        card.style.display = 'block';
-                        document.getElementById('secretTitle').innerText = `🎁 لديك رسالة سرية من: ${parts[0]}`;
-                        let count = 5;
-                        const cdEl = document.getElementById('secretCountdown');
-                        cdEl.innerText = `ستُفتح الرسالة تلقائياً خلال ${count} ثوانٍ... ⏳`;
-                        const timer = setInterval(() => {
-                            count--;
-                            if (count > 0) {
-                                cdEl.innerText = `ستُفتح الرسالة تلقائياً خلال ${count} ثوانٍ... ⏳`;
-                            } else {
-                                clearInterval(timer);
-                                cdEl.style.display = 'none';
-                                const rev = document.getElementById('secretRevealedText');
-                                rev.style.display = 'block';
-                                rev.innerText = `💖 "${parts[1]}" 💖`;
-                            }
-                        }, 1000);
-                    }
-                } catch (e) {}
-            }
-        });
 
         function moveButton() {
             const btn = document.getElementById('runawayBtn');
