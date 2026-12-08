@@ -193,24 +193,30 @@
         }
 
         function shareWhatsAppMsg() {
-            const text = document.getElementById('smartMsgResult').innerText + "\n\n🎁 صُنعت عبر عالم المفاجآت: https://github.io";
-            window.open('https://wa.me' + encodeURIComponent(text), '_blank');
-        }
+        const text = document.getElementById('generatedMsgBox').innerText;
+        const pageLink = window.location.origin + '/surprises.html';
+        const shareBody = currentLang === 'ar' 
+            ? `👑 *عالم الحب - World of Love*\n🎁 *عالم المفاجآت والمرح المتجدد*\n✨ _حيث تلمع النجوم في سمائنا السوداء الفخمة_\n\n💌 *رسالة خاصة لك:*\n"${text}"\n\n🔗 اكتشف مفاجأتك هنا:\n${pageLink}`
+            : `👑 *World of Love - عالم الحب*\n🎁 *World of Surprises & Joy*\n✨ _Where stars shine in our luxurious black sky_\n\n💌 *A special message for you:*\n"${text}"\n\n🔗 Discover your surprise here:\n${pageLink}`;
+             window.open('https://api.whatsapp.' + 'com/send?text=' + encodeURIComponent(shareBody), '_blank');
 
-        function createSecretLink() {
-            const sender = document.getElementById('secretSender').value.trim() || (currentLang === 'ar' ? 'صديقك' : 'Your Friend');
-            const msg = document.getElementById('secretText').value.trim();
-            if (!msg) {
-                alert(currentLang === 'ar' ? 'يرجى كتابة الرسالة السرية أولاً!' : 'Please write a secret message first!');
-                return;
-            }
-            const encoded = btoa(unescape(encodeURIComponent(sender + '||' + msg)));
-            const shareUrl = `https://github.io{encoded}`;
-            const box = document.getElementById('secretLinkResult');
-            box.style.display = 'block';
-            box.innerHTML = (currentLang === 'ar' ? '✅ رابط المفاجأة جاهز! أرسله لصديقك على واتساب:<br><br>' : '✅ Surprise link ready! Send it via WhatsApp:<br><br>') +
-                            `<a href="https://wa.me{encodeURIComponent((currentLang === 'ar' ? 'لديك رسالة سرية موقوتة! افتحها هنا: ' : 'You have a secret timed message! Open it here: ') + shareUrl)}" target="_blank" class="btn btn-whatsapp" style="text-decoration:none; display:inline-block;">📲 مشاركة الرابط عبر واتساب</a>`;
+    }
+
+    function createSecretLink() {
+        const sender = document.getElementById('secretSender').value.trim();
+        const msg = document.getElementById('secretMessage').value.trim();
+        if (!msg) {
+            alert(currentLang === 'ar' ? 'يرجى كتابة الرسالة السرية أولاً! 💌' : 'Please write a secret message first! 💌');
+            return;
         }
+        const encoded = btoa(unescape(encodeURIComponent(`${sender}|${msg}`)));
+        const shareUrl = `${window.location.origin}/surprises.html?s=${encoded}`;
+        const box = document.getElementById('secretLinkBox');
+        box.style.display = 'block';
+        box.innerHTML = (currentLang === 'ar' ? '🔗 رابط المفاجأة السري جاهز للمشاركة:<br>' : '🔗 Secret surprise link ready to share:<br>') +
+            `<a href="${shareUrl}" target="_blank" style="color: #00ffcc; word-break: break-all;">${shareUrl}</a>`;
+    }
+
 
         window.addEventListener('DOMContentLoaded', () => {
             const params = new URLSearchParams(window.location.search);
