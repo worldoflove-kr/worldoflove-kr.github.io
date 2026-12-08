@@ -192,19 +192,19 @@
             alert(currentLang === 'ar' ? 'تم نسخ الرسالة بنجاح! 📋' : 'Message copied successfully! 📋');
         }
 
-        function shareWhatsAppMsg() {
-        const text = document.getElementById('generatedMsgBox').innerText;
+       function shareWhatsAppMsg() {
+        const box = document.getElementById('msgActions').previousElementSibling;
+        const text = box ? box.innerText : '';
         const pageLink = window.location.origin + '/surprises.html';
         const shareBody = currentLang === 'ar' 
             ? `👑 *عالم الحب - World of Love*\n🎁 *عالم المفاجآت والمرح المتجدد*\n✨ _حيث تلمع النجوم في سمائنا السوداء الفخمة_\n\n💌 *رسالة خاصة لك:*\n"${text}"\n\n🔗 اكتشف مفاجأتك هنا:\n${pageLink}`
             : `👑 *World of Love - عالم الحب*\n🎁 *World of Surprises & Joy*\n✨ _Where stars shine in our luxurious black sky_\n\n💌 *A special message for you:*\n"${text}"\n\n🔗 Discover your surprise here:\n${pageLink}`;
-             window.open('https://api.whatsapp.' + 'com/send?text=' + encodeURIComponent(shareBody), '_blank');
-
+        window.location.href = 'https://api.whatsapp.' + 'com/send?text=' + encodeURIComponent(shareBody);
     }
 
     function createSecretLink() {
         const sender = document.getElementById('secretSender').value.trim();
-        const msg = document.getElementById('secretMessage').value.trim();
+        const msg = document.getElementById('secretText').value.trim();
         if (!msg) {
             alert(currentLang === 'ar' ? 'يرجى كتابة الرسالة السرية أولاً! 💌' : 'Please write a secret message first! 💌');
             return;
@@ -216,6 +216,7 @@
         box.innerHTML = (currentLang === 'ar' ? '🔗 رابط المفاجأة السري جاهز للمشاركة:<br>' : '🔗 Secret surprise link ready to share:<br>') +
             `<a href="${shareUrl}" target="_blank" style="color: #00ffcc; word-break: break-all;">${shareUrl}</a>`;
     }
+
 
 
         window.addEventListener('DOMContentLoaded', () => {
