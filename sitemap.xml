@@ -1,9 +1,38 @@
-<div style="background: rgba(255, 215, 0, 0.08); border: 1px solid #ffd700; border-radius: 12px; padding: 18px; margin-bottom: 25px;">
-    <h2 style="color: #ffd700; margin-top: 0; font-size: 1.3rem;">📚 أحدث المقالات المميزة في موقعنا:</h2>
-    <ul style="list-style: none; padding: 0; margin: 0; line-height: 2.2;">
-        <li>✨ <a href="article1.html" style="color: #00ffcc; text-decoration: none; font-weight: bold;">فن صياغة رسائل الاعتذار الصادقة وإصلاح العلاقات الإنسانية</a></li>
-        <li>✨ <a href="article2.html" style="color: #00ffcc; text-decoration: none; font-weight: bold;">أهمية التقدير اليومي والكلمة الطيبة في بناء أسرة مستقرة</a></li>
-        <li>✨ <a href="article3.html" style="color: #00ffcc; text-decoration: none; font-weight: bold;">قوة الصداقة الحقيقية وكيف نحافظ على رفاق الدرب</a></li>
-        <li>✨ <a href="article4.html" style="color: #00ffcc; text-decoration: none; font-weight: bold;">التفاؤل والأمل: كيف تصنع لنفسك بداية جديدة كل يوم</a></li>
-    </ul>
-</div>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://worldoflove-kr.github.io/index.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://worldoflove-kr.github.io/kingdom.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://worldoflove-kr.github.io/surprises.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://worldoflove-kr.github.io/articles.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://worldoflove-kr.github.io/about.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://worldoflove-kr.github.io/contact.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://worldoflove-kr.github.io/privacy.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+</urlset>
