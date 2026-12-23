@@ -165,15 +165,32 @@
             <div class="result-box" id="secretLinkResult"></div>
         </div>
 
-        <div class="card">
-            <h2 data-ar="😂 مقلب «الزر الهارب» (تحدي المستحيل)" data-en="😂 Runaway Button Prank (Impossible Challenge)">😂 مقلب «الزر الهارب» (تحدي المستحيل)</h2>
-            <p data-ar="سؤال صريح: هل تعترف أن صاحب هذا الموقع هو أروع شخص تعرفت عليه؟ 😎" data-en="Honest question: Do you admit the owner of this site is the coolest person you know? 😎">سؤال صريح: هل تعترف أن صاحب هذا الموقع هو أروع شخص تعرفت عليه؟ 😎</p>
+         <div class="card" id="prankCard">
+            <h2>😂 مقلب «الزر الهارب» (ابعته لصديقك واعترفله بالحقيقة!)</h2>
+            <p id="prankQuestionText" style="font-size: 1.1rem; color: #ffd700; font-weight: bold; margin: 12px 0;">
+                سؤال صريح: هل تعترف أن صاحب هذا الموقع هو أروع شخص تعرفت عليه؟ 😎
+            </p>
             <div class="prank-area">
-                <button class="btn" onclick="prankYes()" data-ar="نعم بالتأكيد! 😍" data-en="Yes Definitely! 😍">نعم بالتأكيد! 😍</button>
-                <button class="btn" id="runawayBtn" onmouseover="moveButton()" onclick="moveButton()" data-ar="لا مستحيل 😜" data-en="No Way 😜">لا مستحيل 😜</button>
+                <button class="btn" onclick="prankYes()">نعم بالتأكيد! 😍</button>
+                <button class="btn" id="runawayBtn" onmouseover="moveButton()" ontouchstart="moveButton()">لا مستحيل 😜</button>
             </div>
             <div class="result-box" id="prankResult"></div>
+
+            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed rgba(255,215,0,0.3);">
+                <p style="color: #00ffcc; font-weight: bold; margin-bottom: 10px;">✨ اصنع مقلب الزر الهارب باسمك وأرسله لصديقك:</p>
+                <input type="text" id="prankSenderName" placeholder="اكتب اسمك هنا (مثلاً: سارة / أحمد)..." style="width: 85%; max-width: 350px; padding: 11px; border-radius: 10px; border: 1px solid #ffd700; background: rgba(0,0,0,0.6); color: #fff; text-align: center; margin-bottom: 10px;">
+                <select id="prankPresetSelect" style="width: 85%; max-width: 350px; padding: 11px; border-radius: 10px; border: 1px solid #00ffcc; background: #0d081c; color: #00ffcc; text-align: center; margin-bottom: 12px;">
+                    <option value="1">😎 هل تعترف إنو (اسمك) أحلى وأهضم شخص بحياتك؟</option>
+                    <option value="2">🍔 هل تعترف إنك مديون لـ (اسمك) بعزيمة فخمة هالأسبوع؟</option>
+                    <option value="3">👑 هل تعترف إنو (اسمك) دايماً معو حق بكل نقاش؟</option>
+                </select>
+                <div>
+                    <button class="btn btn-whatsapp" onclick="sharePrankWhatsApp()" style="margin: 5px;">📲 ابعت المقلب لصديقك عالواتساب</button>
+                    <button class="btn" onclick="copyPrankLink()" style="margin: 5px;">🔗 نسخ رابط المقلب</button>
+                </div>
+            </div>
         </div>
+
     </div>
     <footer>جميع الحقوق محفوظة لموقع عالم الحب ومملكة الوعود KR © 2026</footer>
     <script>
@@ -332,11 +349,52 @@
             btn.style.transform = `translate(${x}px, ${y}px)`;
         }
 
-        function prankYes() {
-            const box = document.getElementById('prankResult');
-            box.style.display = 'block';
-            box.innerText = currentLang === 'ar' ? '😂 كنت عارف إنك رح تختار نعم! شارك هذا المقلب مع أصدقائك الآن!' : '😂 I knew you would click Yes! Share this prank with your friends now!';
+     function prankYes() {
+        const box = document.getElementById('prankResult');
+        box.style.display = 'block';
+        box.innerHTML = '😂 كنت عارف إنك رح تختار نعم غصباً عنك! <br><span style="color:#ffd700;">اكتب اسمك تحت وابعت المقلب لأصحابك وخليهم ينصدموا! 👇</span>';
+    }
+
+    function getPrankShareUrl() {
+        const sender = document.getElementById('prankSenderName').value.trim() || 'صديقك الغالي';
+        const qType = document.getElementById('prankPresetSelect').value;
+        const payload = btoa(unescape(encodeURIComponent(JSON.stringify({ s: sender, q: qType }))));
+        return `${window.location.origin}/surprises.html?prank=${payload}`;
+    }
+
+    function sharePrankWhatsApp() {
+        const sender = document.getElementById('prankSenderName').value.trim() || 'صديقك الغالي';
+        const url = getPrankShareUrl();
+        const text = `😂 *تحدي المستحيل من (${sender})!*\n👇 _افتح الرابط وجاوب بصراحة إذا بتقدر تضغط على زر (لا):_\n🔗 ${url}`;
+        window.location.href = 'https://api.whatsapp.' + 'com/send?text=' + encodeURIComponent(text);
+    }
+
+    function copyPrankLink() {
+        const url = getPrankShareUrl();
+        navigator.clipboard.writeText(url);
+        alert('تم نسخ رابط مقلب الزر الهارب بنجاح! ابعته لأصحابك 😂📋');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+        const prankParam = params.get('prank');
+        if (prankParam) {
+            try {
+                const data = JSON.parse(decodeURIComponent(escape(atob(prankParam))));
+                const s = data.s || 'صديقك';
+                const questions = {
+                    '1': `سؤال صريح من (${s}): هل تعترف إنو (${s}) هو أحلى وأهضم شخص بحياتك؟ 😎`,
+                    '2': `تحدي المستحيل من (${s}): هل تعترف إنك مديون لـ (${s}) بعزيمة فخمة هالأسبوع؟ 🍔😂`,
+                    '3': `سؤال خطير من (${s}): هل تعترف إنو (${s}) دايماً معو حق بكل نقاش؟ 👑😉`
+                };
+                const qEl = document.getElementById('prankQuestionText');
+                if (qEl) qEl.innerText = questions[data.q] || questions['1'];
+                const pCard = document.getElementById('prankCard');
+                if (pCard) pCard.scrollIntoView({ behavior: 'smooth' });
+            } catch (e) {}
         }
+    });
+
     const nyPresets = {
         newyear: { title: "Happy New Year 2027", text: "كل عام وأنتم بخير وسعادة، جعل الله عام 2027 عام خير وبركة وتحقيق للأمنيات ✨" },
         birthday: { title: "عيد ميلاد سعيد 🎂", text: "كل عام وأنت بألف خير وصحة وسعادة، أتمنى لك عاماً مليئاً بالنجاح وتحقيق كل أحلامك 🎉" },
