@@ -61,9 +61,8 @@
         <p data-ar="أدوات ذكية متجددة يومياً، رسائل تُصنع خصيصاً لمن تحب، ومقالب لطيفة لمشاركتها مع أصدقائك!" data-en="Daily updated smart tools, custom messages for your loved ones, and fun pranks to share with friends!">أدوات ذكية متجددة يومياً، رسائل تُصنع خصيصاً لمن تحب، ومقالب لطيفة لمشاركتها مع أصدقائك!</p>
     </div>
     <div class="container">
-        <!-- بطاقة عرض المعايدة المستلمة فور فتح الرابط -->
-        <div class="card" id="nyViewCard" style="display: none; border: 2px solid #ffd700; box-shadow: 0 0 30px rgba(255,215,0,0.4); text-align: center; background: linear-gradient(145deg, #0d081c, #1a0b2e);">
-            <h2 style="color: #ffd700; margin-bottom: 10px;">🎆 وصلتك بطاقة معايدة خاصة لعام 2027! 🎆</h2>
+           <div class="card" id="nyViewCard" style="display: none; border: 2px solid #ffd700; box-shadow: 0 0 30px rgba(255,215,0,0.4); text-align: center; background: linear-gradient(145deg, #0d081c, #1a0b2e);">
+            <h2 style="color: #ffd700; margin-bottom: 10px;">🎁 وصلتك بطاقة إهداء ومعايدة خاصة! 🎁</h2>
             <canvas id="nyReceivedCanvas" width="600" height="380" style="width: 100%; max-width: 520px; border-radius: 15px; border: 2px solid #ffd700; margin: 10px auto; display: block; box-shadow: 0 10px 25px rgba(0,0,0,0.7);"></canvas>
             <div style="margin-top: 15px;">
                 <button class="btn" onclick="downloadCanvas('nyReceivedCanvas')" style="margin: 5px;">📥 حفظ البطاقة كصورة</button>
@@ -71,10 +70,9 @@
             </div>
         </div>
 
-        <!-- استوديو تصميم بطاقات معايدة رأس السنة 2027 -->
         <div class="card" id="nyStudioCard" style="border: 1px solid rgba(255,215,0,0.5); background: linear-gradient(145deg, rgba(18,10,36,0.95), rgba(8,4,20,0.95));">
-            <h2 style="color: #ffd700;">🎆 استوديو بطاقات معايدة رأس السنة الجديدة 2027</h2>
-            <p style="color: #cbd5e1; font-size: 0.95rem;">صمّم بطاقة معايدة مصورة باسمك واسم من تحب، وأرسل رابطها الخاص عبر واتساب لتظهر له فور فتح الصفحة!</p>
+            <h2 style="color: #ffd700;">🎨 استوديو بطاقات المعايدة والمناسبات السعيدة</h2>
+            <p style="color: #cbd5e1; font-size: 0.95rem;">صمّم بطاقة إهداء مصورة باسمك واسم من تحب لكل المناسبات (رأس السنة، أعياد الميلاد، الأعياد، والمناسبات الخاصة) وأرسل رابطها فوراً!</p>
             
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
                 <input type="text" id="nySender" placeholder="اسمك (المُرسِل)" style="padding: 12px; border-radius: 10px; border: 1px solid #ffd700; background: rgba(0,0,0,0.6); color: #fff; text-align: right;">
@@ -83,16 +81,17 @@
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
                 <select id="nyTheme" onchange="previewNYCard()" style="padding: 12px; border-radius: 10px; border: 1px solid #00ffcc; background: #0d081c; color: #00ffcc;">
-                    <option value="royal">🎇 تصميم 1: الألعاب النارية الملكية</option>
+                    <option value="royal">🎇 تصميم 1: الأضواء الملكية</option>
                     <option value="roses">🌹 تصميم 2: ورود الحب والنجوم</option>
                     <option value="emerald">💎 تصميم 3: بريق اللؤلؤ والزمرد</option>
                     <option value="candles">🕯️ تصميم 4: شموع الأمل والسكينة</option>
                 </select>
                 <select id="nyPreset" onchange="applyNYPreset()" style="padding: 12px; border-radius: 10px; border: 1px solid #ffd700; background: #0d081c; color: #ffd700;">
-                    <option value="family">👨‍👩‍👧‍👦 تهنئة للأهل والعائلة</option>
-                    <option value="friends">🥂 تهنئة للأصدقاء الغاليين</option>
-                    <option value="love">❤️ تهنئة رومانسية لمن تحب</option>
-                    <option value="blessing">🤲 دعاء بالخير والبركة 2027</option>
+                    <option value="newyear">🎆 تهنئة العام الجديد 2027</option>
+                    <option value="birthday">🎂 تهنئة عيد ميلاد سعيد</option>
+                    <option value="eid">🌙 تهنئة عيد ومناسبة مباركة</option>
+                    <option value="love">❤️ إهداء حب وصداقة دائمة</option>
+                    <option value="blessing">🤲 دعاء بالخير وجبر الخواطر</option>
                 </select>
             </div>
 
@@ -107,6 +106,22 @@
                 <button class="btn" onclick="copyNYLink()" style="margin: 5px;">🔗 نسخ رابط البطاقة</button>
             </div>
         </div>
+
+        <!-- لعبة صناديق الحظ والمفاجآت اليومية الأبدية -->
+        <div class="card" style="border: 1px solid rgba(0,255,204,0.4); background: linear-gradient(145deg, rgba(10,20,35,0.95), rgba(15,8,30,0.95)); text-align: center;">
+            <h2 style="color: #00ffcc;">🎁 لعبة صناديق الحظ والمفاجآت اليومية</h2>
+            <p style="color: #cbd5e1; font-size: 0.95rem;">اكتب اسمك واختر صندوقاً سحرياً واحداً لتكتشف رسالة حظك وطاقتك الإيجابية اليوم!</p>
+            <input type="text" id="luckPlayerName" placeholder="اكتب اسمك هنا..." style="width: 85%; max-width: 350px; padding: 12px; border-radius: 10px; border: 1px solid #00ffcc; background: rgba(0,0,0,0.6); color: #fff; text-align: center; margin-bottom: 15px;">
+            
+            <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin: 10px 0;">
+                <button onclick="openLuckBox(1)" style="cursor: pointer; background: linear-gradient(135deg, #b8860b, #ffd700); color: #000; border: none; border-radius: 15px; padding: 18px 22px; font-weight: bold; font-size: 1.05rem; box-shadow: 0 5px 15px rgba(255,215,0,0.4);">🎁 الصندوق الذهبي</button>
+                <button onclick="openLuckBox(2)" style="cursor: pointer; background: linear-gradient(135deg, #008b8b, #00ffcc); color: #000; border: none; border-radius: 15px; padding: 18px 22px; font-weight: bold; font-size: 1.05rem; box-shadow: 0 5px 15px rgba(0,255,204,0.4);">💎 الصندوق الزمردي</button>
+                <button onclick="openLuckBox(3)" style="cursor: pointer; background: linear-gradient(135deg, #8a2be2, #ff007f); color: #fff; border: none; border-radius: 15px; padding: 18px 22px; font-weight: bold; font-size: 1.05rem; box-shadow: 0 5px 15px rgba(255,0,127,0.4);">👑 الصندوق الملكي</button>
+            </div>
+
+            <div id="luckBoxResult" class="result-box" style="display: none; margin-top: 15px; border: 1px solid #ffd700; padding: 18px; border-radius: 12px; background: rgba(0,0,0,0.65);"></div>
+        </div>
+
         
         <div class="card" id="secretViewCard" style="display:none; border-color:#00ffcc;">
             <h2 id="secretTitle">🎉 لديك رسالة مفاجئة خاصة!</h2>
@@ -323,19 +338,20 @@
             box.innerText = currentLang === 'ar' ? '😂 كنت عارف إنك رح تختار نعم! شارك هذا المقلب مع أصدقائك الآن!' : '😂 I knew you would click Yes! Share this prank with your friends now!';
         }
     const nyPresets = {
-        family: "كل عام وأنتم بخير وسعادة، جعل الله عام 2027 عام خير وبركة وتحقيق للأمنيات ✨",
-        friends: "عام جديد سعيد يا أغلى الأصدقاء! أتمنى لكم في 2027 أياماً مليئة بالفرح والنجاح 🥂",
-        love: "مع بداية عام 2027، كل عام وأنت أجمل أقداري ومصدر سعادتي الدائمة ❤️",
-        blessing: "اللهم اجعل عام 2027 عام جبر للخواطر وراحة للبال ورزقاً واسعاً لا ينقطع 🤲"
+        newyear: { title: "Happy New Year 2027", text: "كل عام وأنتم بخير وسعادة، جعل الله عام 2027 عام خير وبركة وتحقيق للأمنيات ✨" },
+        birthday: { title: "عيد ميلاد سعيد 🎂", text: "كل عام وأنت بألف خير وصحة وسعادة، أتمنى لك عاماً مليئاً بالنجاح وتحقيق كل أحلامك 🎉" },
+        eid: { title: "عيد سعيد ومبارك 🌙", text: "تقبل الله طاعاتكم وأعاد عليكم الأيام المباركة بالخير واليُمن والبركات وعلى من تحبون ✨" },
+        love: { title: "أجمل الأمنيات ❤️", text: "وجودك في حياتي نعمة جميلة، دمت لي سنداً وفرحاً لا ينتهي في كل أيام العمر 🌹" },
+        blessing: { title: "دعوة من القلب 🤲", text: "اللهم ارزقنا جبر الخواطر، وراحة البال، وفرحة قريبة تُسعد القلوب وتُزيل كل هم ✨" }
     };
 
     function applyNYPreset() {
         const key = document.getElementById('nyPreset').value;
-        document.getElementById('nyCustomMsg').value = nyPresets[key];
+        document.getElementById('nyCustomMsg').value = nyPresets[key].text;
         previewNYCard();
     }
 
-    function drawNYCardOnCanvas(canvasId, sender, receiver, msg, theme) {
+    function drawNYCardOnCanvas(canvasId, sender, receiver, msg, theme, presetKey) {
         const canvas = document.getElementById(canvasId);
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
@@ -348,6 +364,7 @@
             candles: { bg1: '#170e03', bg2: '#362107', border: '#ffae00', accent: '#fff3b0', icon: '🕯️' }
         };
         const p = palettes[theme] || palettes.royal;
+        const cardTitle = (nyPresets[presetKey] && nyPresets[presetKey].title) ? nyPresets[presetKey].title : "أجمل التهاني والأمنيات";
 
         const grad = ctx.createLinearGradient(0, 0, w, h);
         grad.addColorStop(0, p.bg1);
@@ -373,7 +390,7 @@
         ctx.textAlign = 'center';
         ctx.fillStyle = p.border;
         ctx.font = 'bold 28px Cairo, sans-serif';
-        ctx.fillText(`${p.icon} Happy New Year 2027 ${p.icon}`, w / 2, 72);
+        ctx.fillText(`${p.icon} ${cardTitle} ${p.icon}`, w / 2, 72);
 
         ctx.fillStyle = p.accent;
         ctx.font = 'bold 22px Cairo, sans-serif';
@@ -382,7 +399,7 @@
 
         ctx.fillStyle = '#ffffff';
         ctx.font = '19px Cairo, sans-serif';
-        const words = (msg || nyPresets.family).split(' ');
+        const words = (msg || nyPresets.newyear.text).split(' ');
         let line = '', y = 168;
         for (let n = 0; n < words.length; n++) {
             const testLine = line + words[n] + ' ';
@@ -398,7 +415,7 @@
 
         ctx.fillStyle = p.border;
         ctx.font = 'bold 20px Cairo, sans-serif';
-        const fromText = sender ? `مع أطيب الأمنيات من: ${sender} ✨` : 'مع أطيب الأمنيات بعام سعيد ✨';
+        const fromText = sender ? `مع أطيب الأمنيات من: ${sender} ✨` : 'مع أطيب الأمنيات الصادقة ✨';
         ctx.fillText(fromText, w / 2, h - 62);
 
         ctx.fillStyle = 'rgba(255,255,255,0.6)';
@@ -411,7 +428,8 @@
         const r = document.getElementById('nyReceiver').value.trim();
         const m = document.getElementById('nyCustomMsg').value.trim();
         const t = document.getElementById('nyTheme').value;
-        drawNYCardOnCanvas('nyPreviewCanvas', s, r, m, t);
+        const k = document.getElementById('nyPreset').value;
+        drawNYCardOnCanvas('nyPreviewCanvas', s, r, m, t, k);
     }
 
     function getNYShareUrl() {
@@ -419,7 +437,8 @@
         const r = document.getElementById('nyReceiver').value.trim();
         const m = document.getElementById('nyCustomMsg').value.trim();
         const t = document.getElementById('nyTheme').value;
-        const payload = btoa(unescape(encodeURIComponent(JSON.stringify({ s, r, m, t }))));
+        const k = document.getElementById('nyPreset').value;
+        const payload = btoa(unescape(encodeURIComponent(JSON.stringify({ s, r, m, t, k }))));
         return `${window.location.origin}/surprises.html?ny=${payload}`;
     }
 
@@ -427,22 +446,48 @@
         const s = document.getElementById('nySender').value.trim() || 'محب لك';
         const r = document.getElementById('nyReceiver').value.trim() || 'أغلى الناس';
         const url = getNYShareUrl();
-        const text = `👑 *عالم الحب - World of Love*\n🎆 *بطاقة معايدة خاصة بمناسبة العام الجديد 2027!*\n💌 *من:* ${s}\n🎁 *إلى:* ${r}\n\n✨ _افتح الرابط لمشاهدة بطاقتك المصورة وحفظها:_\n🔗 ${url}`;
+        const text = `👑 *عالم الحب - World of Love*\n🎁 *لديك بطاقة إهداء ومعايدة مصورة خاصة!*\n💌 *من:* ${s}\n✨ *إلى:* ${r}\n\n_افتح الرابط لمشاهدة بطاقتك وحفظها:_\n🔗 ${url}`;
         window.location.href = 'https://api.whatsapp.' + 'com/send?text=' + encodeURIComponent(text);
     }
 
     function copyNYLink() {
         const url = getNYShareUrl();
         navigator.clipboard.writeText(url);
-        alert('تم نسخ رابط بطاقة معايدة 2027 بنجاح! 📋✨');
+        alert('تم نسخ رابط البطاقة بنجاح! 📋✨');
     }
 
     function downloadCanvas(canvasId) {
         const canvas = document.getElementById(canvasId);
         const link = document.createElement('a');
-        link.download = 'NewYear-2027-WorldOfLove.png';
+        link.download = 'Card-WorldOfLove.png';
         link.href = canvas.toDataURL('image/png');
         link.click();
+    }
+
+    const dailyLuckMessages = [
+        "خبر مفرح بانتظارك قريباً جداً سيغيّر مزاجك للأجمل بإذن الله! 🌟",
+        "عزيمة حلوة أو هدية غير متوقعة في الطريق إليك من شخص يعزّك! 🎁",
+        "طاقتك الإيجابية اليوم عالية جداً، وأمنية طال انتظارها تقترب من التحقق! ✨",
+        "مكالمة أو رسالة دافئة ستُدخل السرور إلى قلبك وتُعيد لك ذكريات جميلة! 💌",
+        "فرصة رائعة وباب رزق أو نجاح جديد يُفتح أمامك، استبشر خيراً! 👑",
+        "ضحكة من القلب ولقاء مميز مع أشخاص تحبهم سيجعل يومك لا يُنسى! 🥂",
+        "هدوء نفسي وجبر خاطر جميل يأتيك من حيث لا تحتسب، تفاءل دائماً! 🤲"
+    ];
+
+    function openLuckBox(boxNum) {
+        const player = document.getElementById('luckPlayerName').value.trim() || 'صديقنا الغالي';
+        const randomMsg = dailyLuckMessages[Math.floor(Math.random() * dailyLuckMessages.length)];
+        const luckPercent = Math.floor(Math.random() * 14) + 87;
+        const boxNames = { 1: 'الصندوق الذهبي 🎁', 2: 'الصندوق الزمردي 💎', 3: 'الصندوق الملكي 👑' };
+        const resBox = document.getElementById('luckBoxResult');
+        resBox.style.display = 'block';
+        const shareUrl = `${window.location.origin}/surprises.html`;
+        const waText = `👑 *عالم الحب - World of Love*\n🎁 *فتحت (${boxNames[boxNum]}) باسم (${player}) وطلعلي:*\n✨ _"${randomMsg}"_\n🔥 *نسبة الحظ والطاقة اليوم:* ${luckPercent}%\n\n👇 _افتح صندوقك الآن وشوف شو مخبيلك الحظ:_\n🔗 ${shareUrl}`;
+        const waLink = 'https://api.whatsapp.' + 'com/send?text=' + encodeURIComponent(waText);
+        resBox.innerHTML = `<div style="color: #ffd700; font-size: 1.15rem; font-weight: bold; margin-bottom: 8px;">🎉 نتيجة ${boxNames[boxNum]} لـ (${player}):</div>` +
+            `<p style="color: #fff; font-size: 1.05rem; line-height: 1.7; margin: 10px 0;">"${randomMsg}"</p>` +
+            `<div style="color: #00ffcc; font-weight: bold; margin-bottom: 12px;">✨ نسبة الحظ والطاقة الإيجابية: ${luckPercent}%</div>` +
+            `<a href="${waLink}" class="btn btn-whatsapp" style="display: inline-block; text-decoration: none; padding: 10px 20px; font-size: 0.95rem;">📲 شارك حظك عبر واتساب</a>`;
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -454,11 +499,13 @@
                 const data = JSON.parse(decodeURIComponent(escape(atob(nyParam))));
                 const card = document.getElementById('nyViewCard');
                 card.style.display = 'block';
-                drawNYCardOnCanvas('nyReceivedCanvas', data.s, data.r, data.m, data.t);
+                drawNYCardOnCanvas('nyReceivedCanvas', data.s, data.r, data.m, data.t, data.k || 'newyear');
                 card.scrollIntoView({ behavior: 'smooth' });
             } catch (e) {}
         }
     });
+
+    
         
     </script>
 </body>
