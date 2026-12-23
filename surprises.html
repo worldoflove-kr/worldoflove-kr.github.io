@@ -215,6 +215,48 @@
                 el.innerText = el.getAttribute('data-' + currentLang);
             });
             updateCosmicClock();
+        const dictArEn = [
+            ["🎁 وصلتك بطاقة إهداء ومعايدة خاصة! 🎁", "🎁 You Received a Special Greeting Card! 🎁"],
+            ["📥 حفظ البطاقة كصورة", "📥 Save Card as Image"],
+            ["✨ اصنع بطاقة باسمك لأحبابك", "✨ Create Your Own Card"],
+            ["🎨 استوديو بطاقات المعايدة والمناسبات السعيدة", "🎨 Greeting Cards & Occasions Studio"],
+            ["صمّم بطاقة إهداء مصورة باسمك واسم من تحب لكل المناسبات (رأس السنة، أعياد الميلاد، الأعياد، والمناسبات الخاصة) وأرسل رابطها فوراً!", "Design a custom greeting card with your name for any occasion (New Year, Birthdays, Holidays, Love) and share it instantly!"],
+            ["🎨 تحديث المعاينة", "🎨 Update Preview"],
+            ["📥 حفظ كصورة", "📥 Save Image"],
+            ["📲 إرسال الرابط عبر واتساب", "📲 Share Link via WhatsApp"],
+            ["🔗 نسخ رابط البطاقة", "🔗 Copy Card Link"],
+            ["🎁 لعبة صناديق الحظ والمفاجآت اليومية", "🎁 Daily Mystery & Luck Boxes Game"],
+            ["اكتب اسمك واختر صندوقاً سحرياً واحداً لتكتشف رسالة حظك وطاقتك الإيجابية اليوم!", "Enter your name and pick one magic box to reveal your luck & positive energy today!"],
+            ["🎁 الصندوق الذهبي", "🎁 Golden Box"],
+            ["💎 الصندوق الزمردي", "💎 Emerald Box"],
+            ["👑 الصندوق الملكي", "👑 Royal Box"],
+            ["😂 مقلب «الزر الهارب» (ابعته لصديقك واعترفله بالحقيقة!)", "😂 Runaway Button Prank (Send to a Friend!)"],
+            ["سؤال صريح: هل تعترف أن صاحب هذا الموقع هو أروع شخص تعرفت عليه؟ 😎", "Honest question: Do you admit the owner of this site is the coolest person ever? 😎"],
+            ["نعم بالتأكيد! 😍", "Yes, Definitely! 😍"],
+            ["لا مستحيل 😜", "No Way 😜"],
+            ["✨ اصنع مقلب الزر الهارب باسمك وأرسله لصديقك:", "✨ Create a Runaway Prank with your name:"],
+            ["📲 ابعت المقلب لصديقك عالواتساب", "📲 Send Prank via WhatsApp"],
+            ["🔗 نسخ رابط المقلب", "🔗 Copy Prank Link"]
+        ];
+        const isEn = currentLang === 'en';
+        document.querySelectorAll('h2, p, button').forEach(el => {
+            const txt = el.innerText.trim();
+            for (const [ar, en] of dictArEn) {
+                if (isEn && txt === ar) { el.innerText = en; break; }
+                if (!isEn && txt === en) { el.innerText = ar; break; }
+            }
+        });
+        const placeholders = {
+            nySender: isEn ? "Your Name (Sender)" : "اسمك (المُرسِل)",
+            nyReceiver: isEn ? "Recipient's Name" : "اسم المُهدى إليه",
+            luckPlayerName: isEn ? "Enter your name here..." : "اكتب اسمك هنا...",
+            prankSenderName: isEn ? "Enter your name (e.g. Sara / Alex)..." : "اكتب اسمك هنا (مثلاً: سارة / أحمد)..."
+        };
+        for (const [id, ph] of Object.entries(placeholders)) {
+            const inp = document.getElementById(id);
+            if (inp) inp.placeholder = ph;
+        }
+            
         }
 
         const dailyQuotesAr = [
