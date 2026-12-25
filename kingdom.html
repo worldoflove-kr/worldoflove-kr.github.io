@@ -395,7 +395,11 @@
 
             // ب) إطلاق وتطاير بالونات وعناصر احتفال نوفمبر الساحر لتتصاعد للأعلى بالأعماق خلف اللوحات الزجاجية
             const festivalZone = document.getElementById('royal-flying-festival-zone');
-            if (festivalZone && !window.royalFestivalTimerStarted) {
+const nowFest = new Date();
+const isBdayPeriod = (nowFest.getMonth() === 10 && nowFest.getDate() >= 4);
+            
+                       if (isBdayPeriod && festivalZone && !window.royalFestivalTimerStarted) {
+
                 window.royalFestivalTimerStarted = true;
                 const items = ['🎈', '🐼', '🎂', '🎉', '✨', 'Happy Birthday'];
                 setInterval(function() {
@@ -702,8 +706,11 @@
         }
 
         // 4. إطلاق وتطاير بالونات وعناصر احتفال نوفمبر الساحر لتتصاعد للأعلى بالأعماق خلف اللوحات الزجاجية الشفافة
-        const festivalZone = document.getElementById('royal-flying-festival-zone');
-        if (festivalZone && !window.royalFestivalTimerStarted) {
+                    const festivalZone = document.getElementById('royal-festival-zone');
+            const nowFest2 = new Date();
+            const isBdayPeriod2 = (nowFest2.getMonth() === 10 && nowFest2.getDate() >= 4);
+            if (isBdayPeriod2 && festivalZone && !window.royalFestivalTimerStarted) {
+
             window.royalFestivalTimerStarted = true;
             const items = ['🎈', '🐼', '🎂', '🎉', '✨', 'Happy Birthday'];
             setInterval(function() {
